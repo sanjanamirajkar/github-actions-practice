@@ -1,0 +1,20 @@
+name: cicd_workflow
+
+on: 
+    workflow_dispatch: 
+
+jobs:
+    code:
+        runs-on: ubuntu-latest
+        steps:
+            - name: code checkout
+              uses: ./.github/workflows/code.yml
+
+            - name: build application
+              uses: ./.github/workflows/build.yml
+
+            - name: test application
+              uses: ./.github/workflows/test.yml
+
+            - name: deploy aaplication
+              uses: ./.github/workflows/deploy.yml

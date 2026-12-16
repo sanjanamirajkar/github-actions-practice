@@ -1,0 +1,14 @@
+name: code_workflow
+
+on: 
+    workflow_call: 
+
+jobs:
+    code:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Clone the code
+              uses: actions/checkout@v7
+
+            - name: Print the msg
+              run: echo "Code is cloned"

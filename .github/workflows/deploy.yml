@@ -1,0 +1,17 @@
+name: deploy_workflow
+
+on: 
+    workflow_call: 
+
+jobs:
+    deploy:
+        runs-on: self-hosted
+        steps:
+            - name: Checkout the code
+              uses: actions/checkout@v7
+
+            - name: Copy the code 
+              run: cp index.html /var/www/html
+
+            - name: Deploy code via nginx
+              run: echo "Code deployed"

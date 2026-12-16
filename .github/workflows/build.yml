@@ -1,1 +1,19 @@
-hello
+name: Build-workflow
+
+on:
+  workflow_call
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: build the code
+        run:  echo "Code built using Docker"
+
+        
+
+
+
+
+

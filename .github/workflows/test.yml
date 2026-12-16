@@ -1,0 +1,11 @@
+name: test_workflow
+
+on: 
+    workflow_call: 
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Test the code
+              run: echo "Code is tested"
