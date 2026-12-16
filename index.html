@@ -1,0 +1,1319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d19">
+    <title>Sanjana Mirajkar | DevOps Engineer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+/* ================= GLOBAL ================= */
+
+:root {
+    --bg: #080d19;
+    --card: #101a2b;
+    --cyan: #38e5ed;
+    --purple: #9b82ff;
+    --white: #f1f5ff;
+    --gray: #9aaac1;
+    --border: rgba(255,255,255,0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 45px 45px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+section {
+    padding: 100px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--gray);
+}
+
+.gradient {
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* ================= NAVBAR ================= */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(8,13,25,.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: var(--gray);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 19px;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 100px;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    border: 1px solid rgba(56,229,237,.3);
+    background: rgba(56,229,237,.06);
+    border-radius: 30px;
+    color: var(--cyan);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #54e6a5;
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.13;
+    letter-spacing: -3px;
+    margin-bottom: 20px;
+}
+
+.hero h3 {
+    font-size: 23px;
+    color: var(--gray);
+    margin-bottom: 18px;
+}
+
+.hero p {
+    color: var(--gray);
+    line-height: 1.9;
+    max-width: 600px;
+    font-size: 15px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 23px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.btn-primary {
+    background: linear-gradient(100deg, var(--cyan), var(--purple));
+    color: #080d19;
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(56,229,237,.15);
+}
+
+.social-links {
+    display: flex;
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.social-links a {
+    color: var(--gray);
+    font-size: 21px;
+    transition: .3s;
+}
+
+.social-links a:hover {
+    color: var(--cyan);
+    transform: translateY(-4px);
+}
+
+/* ================= TERMINAL ================= */
+
+.terminal {
+    background: #0e1929;
+    border: 1px solid rgba(56,229,237,.25);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 55px rgba(56,229,237,.09);
+    animation: floating 5s ease-in-out infinite;
+}
+
+.terminal-header {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-bottom: 1px solid var(--border);
+}
+
+.circle {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.red { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green { background: #28c840; }
+
+.terminal-title {
+    margin-left: auto;
+    color: var(--gray);
+    font-size: 12px;
+    font-family: monospace;
+}
+
+.terminal-body {
+    padding: 25px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 2.4;
+}
+
+.terminal-body .command {
+    color: var(--cyan);
+}
+
+.terminal-body .output {
+    color: #a6edc5;
+}
+
+.terminal-body .comment {
+    color: #7386a3;
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 17px;
+    background: var(--cyan);
+    vertical-align: middle;
+    animation: blink 1s infinite;
+}
+
+/* ================= ABOUT ================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.about-card {
+    padding: 35px;
+    background: linear-gradient(145deg, #14253a, #101827);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.about-card h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.about-card p,
+.about-text p {
+    color: var(--gray);
+    line-height: 1.9;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.about-text strong {
+    color: var(--cyan);
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat {
+    padding: 18px;
+    border-radius: 12px;
+    background: rgba(56,229,237,.06);
+    border: 1px solid var(--border);
+}
+
+.stat h3 {
+    color: var(--cyan);
+    font-size: 24px;
+}
+
+.stat p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* ================= SKILLS ================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--card);
+    transition: .35s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cyan);
+    box-shadow: 0 10px 35px rgba(56,229,237,.08);
+}
+
+.skill-card i {
+    font-size: 28px;
+    color: var(--cyan);
+    margin-bottom: 18px;
+}
+
+.skill-card h3 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags span {
+    background: rgba(155,130,255,.1);
+    border: 1px solid rgba(155,130,255,.15);
+    padding: 7px 11px;
+    font-size: 11px;
+    border-radius: 6px;
+    color: #c5b9ff;
+}
+
+/* ================= PROJECTS ================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 26px;
+    transition: .35s;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--purple);
+}
+
+.project-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(56,229,237,.1);
+    color: var(--cyan);
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.project-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.project-link {
+    display: inline-block;
+    color: var(--cyan);
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+/* ================= JOURNEY ================= */
+
+.timeline {
+    max-width: 800px;
+    margin: auto;
+    border-left: 2px solid rgba(56,229,237,.3);
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -38px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--cyan);
+}
+
+.timeline-item h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.timeline-item .date {
+    color: var(--cyan);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.timeline-item p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-box {
+    background: linear-gradient(120deg, #122a3b, #1a1939);
+    border: 1px solid rgba(56,229,237,.2);
+    border-radius: 20px;
+    padding: 55px 25px;
+    text-align: center;
+}
+
+.contact-box h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.contact-box p {
+    color: var(--gray);
+    margin-bottom: 25px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    text-align: center;
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: all .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width: 950px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .terminal {
+        max-width: 600px;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .container {
+        width: 90%;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #101a2b;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero h3 {
+        font-size: 18px;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .contact-box h2 {
+        font-size: 27px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="logo">
+            SANJANA<span>.</span>
+        </a>
+
+        <button class="menu-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#journey">Journey</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </div>
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+    <div class="container hero-content">
+
+        <div class="hero-left reveal">
+
+            <div class="status">
+                <span class="status-dot"></span>
+                DEVOPS ENGINEER
+            </div>
+
+            <h1>
+                Hi, I'm <span class="gradient">Sanjana</span><br>
+                Mirajkar.
+            </h1>
+
+            <h3>DevOps Engineer | Cloud | Automation</h3>
+
+            <p>
+                I am a DevOps Engineer passionate about building,
+                automating and deploying reliable applications.
+                I work with cloud technologies, CI/CD pipelines,
+                containerization and infrastructure automation
+                to understand and improve modern software delivery.
+            </p>
+
+            <div class="buttons">
+                <a href="#projects" class="btn btn-primary">
+                    Explore My Work <i class="fas fa-arrow-right"></i>
+                </a>
+
+                <a href="#contact" class="btn btn-outline">
+                    Contact Me
+                </a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://github.com/sanjanamirajkar"
+                   target="_blank" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+
+                <!-- Replace with your LinkedIn profile URL -->
+                <a href="YOUR_LINKEDIN_URL"
+                   target="_blank" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+
+                <a href="mailto:YOUR_EMAIL"
+                   aria-label="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- TERMINAL ANIMATION -->
+
+        <div class="terminal reveal">
+
+            <div class="terminal-header">
+                <span class="circle red"></span>
+                <span class="circle yellow"></span>
+                <span class="circle green"></span>
+                <span class="terminal-title">sanjana@devops:~</span>
+            </div>
+
+            <div class="terminal-body">
+
+                <p class="comment"># Welcome to my DevOps world</p>
+
+                <p>
+                    <span class="command">$ whoami</span>
+                </p>
+
+                <p class="output">Sanjana Mirajkar</p>
+
+                <br>
+
+                <p><span class="command">$ skills --list</span></p>
+
+                <p class="output">Linux | AWS | Docker</p>
+                <p class="output">Kubernetes | Terraform</p>
+                <p class="output">Jenkins | GitHub Actions</p>
+
+                <br>
+
+                <p><span class="command">$ git status</span></p>
+
+                <p class="output">Learning and building...</p>
+
+                <br>
+
+                <p><span class="command">$ ./deploy.sh</span></p>
+
+                <p class="output">
+                    Deployment mindset: ACTIVE
+                    <span class="cursor"></span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+    <div class="container reveal">
+
+        <div class="section-heading">
+            <h2>About <span class="gradient">Me</span></h2>
+            <p>Get to know my journey and technical interests.</p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-card">
+                <h3>Hello, I'm Sanjana!</h3>
+
+                <p>
+                    A DevOps Engineer with a background in UI
+                    development and a strong interest in cloud,
+                    automation and modern infrastructure.
+                </p>
+
+                <p>
+                    I enjoy learning new technologies,
+                    solving technical problems and working
+                    on practical projects.
+                </p>
+
+                <div class="about-stats">
+
+                    <div class="stat">
+                        <h3>2024</h3>
+                        <p>Graduation Year</p>
+                    </div>
+
+                    <div class="stat">
+                        <h3>6+</h3>
+                        <p>Technical Projects</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="about-text">
+
+                <p>
+                    My journey started with
+                    <strong>Frontend Development</strong>,
+                    where I learned HTML, CSS, JavaScript
+                    and React.
+                </p>
+
+                <p>
+                    As I explored how applications are built
+                    and deployed, I developed an interest in
+                    <strong>DevOps and Cloud Engineering</strong>.
+                </p>
+
+                <p>
+                    Today, I focus on Linux, Git, CI/CD,
+                    Docker, Kubernetes, AWS, Terraform,
+                    automation and monitoring tools.
+                </p>
+
+                <p>
+                    I believe in continuous learning,
+                    practical implementation and improving
+                    my technical and communication skills.
+                </p>
+
+                <p>
+                    <strong>Education:</strong> Bachelor of Commerce
+                    (B.Com), Ganpatrao Arwade College, Sangli,
+                    affiliated with Shivaji University, Kolhapur.
+                    Graduated in 2024.
+                </p>
+
+                <p>
+                    <strong>Career Focus:</strong>
+                    DevOps Engineering, Cloud Infrastructure
+                    and Automation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+
+<section id="skills">
+    <div class="container reveal">
+
+        <div class="section-heading">
+            <h2>Technical <span class="gradient">Skills</span></h2>
+            <p>Technologies and tools in my DevOps toolkit.</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <i class="fab fa-aws"></i>
+                <h3>Cloud & Infrastructure</h3>
+                <div class="tags">
+                    <span>AWS</span>
+                    <span>Azure</span>
+                    <span>Terraform</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-docker"></i>
+                <h3>Containerization</h3>
+                <div class="tags">
+                    <span>Docker</span>
+                    <span>Docker Compose</span>
+                    <span>Kubernetes</span>
+                    <span>Kind</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-github"></i>
+                <h3>CI/CD & Version Control</h3>
+                <div class="tags">
+                    <span>Git</span>
+                    <span>GitHub</span>
+                    <span>GitLab</span>
+                    <span>GitHub Actions</span>
+                    <span>Jenkins</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-terminal"></i>
+                <h3>Operating Systems & Scripting</h3>
+                <div class="tags">
+                    <span>Linux</span>
+                    <span>Bash</span>
+                    <span>Python</span>
+                    <span>Networking</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Monitoring & Configuration</h3>
+                <div class="tags">
+                    <span>Ansible</span>
+                    <span>Prometheus</span>
+                    <span>Grafana</span>
+                    <span>Nginx</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-code"></i>
+                <h3>Programming & Web</h3>
+                <div class="tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                    <span>React</span>
+                    <span>Bootstrap</span>
+                    <span>Tailwind CSS</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+
+<section id="projects">
+    <div class="container reveal">
+
+        <div class="section-heading">
+            <h2>My <span class="gradient">Projects</span></h2>
+            <p>Some of my development and DevOps practice projects.</p>
+        </div>
+
+        <div class="projects-grid">
+
+            <div class="project-card">
+
+                <div class="project-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+
+                <h3>AI BankApp</h3>
+
+                <p>
+                    A banking application project involving
+                    containerization and deployment concepts.
+                    Explored Docker and Kubernetes for running
+                    application components.
+                </p>
+
+                <div class="tags">
+                    <span>Docker</span>
+                    <span>Kubernetes</span>
+                </div>
+
+                <a href="https://github.com/sanjanamirajkar"
+                   target="_blank" class="project-link">
+                    View GitHub <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="project-card">
+
+                <div class="project-icon">
+                    <i class="fas fa-city"></i>
+                </div>
+
+                <h3>SmartCity</h3>
+
+                <p>
+                    A responsive SmartCity web application
+                    developed to present information through
+                    a clean and user-friendly interface.
+                </p>
+
+                <div class="tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+
+                <a href="https://github.com/sanjanamirajkar"
+                   target="_blank" class="project-link">
+                    View GitHub <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="project-card">
+
+                <div class="project-icon">
+                    <i class="fas fa-plane"></i>
+                </div>
+
+                <h3>Go Book Tours</h3>
+
+                <p>
+                    A travel and tour booking website built
+                    using frontend technologies and deployed
+                    on Vercel.
+                </p>
+
+                <div class="tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                    <span>Vercel</span>
+                </div>
+
+                <a href="https://github.com/sanjanamirajkar"
+                   target="_blank" class="project-link">
+                    View GitHub <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="project-card">
+
+                <div class="project-icon">
+                    <i class="fab fa-spotify"></i>
+                </div>
+
+                <h3>Spotify Application</h3>
+
+                <p>
+                    A music streaming interface project
+                    focused on frontend development,
+                    UI design and interactive functionality.
+                </p>
+
+                <div class="tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                    <span>React</span>
+                </div>
+
+                <a href="https://github.com/sanjanamirajkar"
+                   target="_blank" class="project-link">
+                    View GitHub <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="project-card">
+
+                <div class="project-icon">
+                    <i class="fas fa-code-branch"></i>
+                </div>
+
+                <h3>90 Days of DevOps</h3>
+
+                <p>
+                    A structured DevOps learning challenge
+                    covering practical concepts, daily notes
+                    and hands-on technical exercises.
+                </p>
+
+                <div class="tags">
+                    <span>Linux</span>
+                    <span>Docker</span>
+                    <span>Kubernetes</span>
+                    <span>DevOps</span>
+                </div>
+
+                <a href="https://github.com/sanjanamirajkar"
+                   target="_blank" class="project-link">
+                    View GitHub <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="project-card">
+
+                <div class="project-icon">
+                    <i class="fas fa-gears"></i>
+                </div>
+
+                <h3>CI/CD Automation</h3>
+
+                <p>
+                    Practising automated build and test
+                    workflows using GitHub Actions, YAML,
+                    secrets, runners and deployment concepts.
+                </p>
+
+                <div class="tags">
+                    <span>GitHub Actions</span>
+                    <span>Git</span>
+                    <span>YAML</span>
+                </div>
+
+                <a href="https://github.com/sanjanamirajkar"
+                   target="_blank" class="project-link">
+                    View GitHub <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= JOURNEY ================= -->
+
+<section id="journey">
+    <div class="container reveal">
+
+        <div class="section-heading">
+            <h2>My <span class="gradient">Journey</span></h2>
+            <p>Education, development and continuous learning.</p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="date">2024</div>
+                <h3>Bachelor of Commerce</h3>
+                <p>
+                    Completed graduation from Ganpatrao Arwade
+                    College, Sangli, affiliated with Shivaji
+                    University, Kolhapur.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="date">Development Background</div>
+                <h3>Frontend & UI Development</h3>
+                <p>
+                    Built practical knowledge of HTML, CSS,
+                    JavaScript and React. Developed responsive
+                    web applications and frontend projects.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="date">Current Focus</div>
+                <h3>DevOps & Cloud Engineering</h3>
+                <p>
+                    Working on Linux, Git, CI/CD, Docker,
+                    Kubernetes, AWS, Terraform, Ansible,
+                    monitoring and automation.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="date">Ongoing</div>
+                <h3>Continuous Learning</h3>
+                <p>
+                    Improving technical knowledge, building
+                    hands-on projects, preparing for technical
+                    interviews and developing professional
+                    English communication.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact">
+    <div class="container reveal">
+
+        <div class="contact-box">
+
+            <h2>
+                Let's Build Something
+                <span class="gradient">Great!</span>
+            </h2>
+
+            <p>
+                Interested in DevOps, Cloud and Automation?
+                Let's connect and grow together.
+            </p>
+
+            <div class="contact-links">
+
+                <a href="mailto:YOUR_EMAIL"
+                   class="btn btn-primary">
+                    <i class="fas fa-envelope"></i>
+                    Email Me
+                </a>
+
+                <a href="https://github.com/sanjanamirajkar"
+                   target="_blank" class="btn btn-outline">
+                    <i class="fab fa-github"></i>
+                    GitHub
+                </a>
+
+                <a href="YOUR_LINKEDIN_URL"
+                   target="_blank" class="btn btn-outline">
+                    <i class="fab fa-linkedin"></i>
+                    LinkedIn
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+    <div class="container">
+        <p>
+            © <span id="year"></span> Sanjana Mirajkar.
+            Designed & Developed with
+            <span style="color:#38e5ed">♥</span>
+        </p>
+        <p style="margin-top:8px">
+            DevOps Engineer | Cloud | Automation
+        </p>
+    </div>
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+// Mobile navigation
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+});
+
+// Close menu after clicking a link
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+    });
+});
+
+// Dynamic copyright year
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// Scroll reveal animation
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
+
