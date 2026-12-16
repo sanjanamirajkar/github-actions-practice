@@ -5,16 +5,21 @@ on:
 
 jobs:
     code:
-        runs-on: ubuntu-latest
-        steps:
-            - name: code checkout
-              uses: ./.github/workflows/code.yml
+        name: code checkout
+        uses: ./.github/workflows/code.yml
 
-            - name: build application
-              uses: ./.github/workflows/build.yml
 
-            - name: test application
-              uses: ./.github/workflows/test.yml
+    build:
+        name: build application
+        needs: code
+        uses: ./.github/workflows/build.yml
 
-            - name: deploy aaplication
-              uses: ./.github/workflows/deploy.yml
+    test:
+        name: test application
+        needs: build
+        uses: ./.github/workflows/test.yml
+
+    deploy:
+        name: deploy aaplication
+        needs: test
+        uses: ./.github/workflows/deploy.yml
